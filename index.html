@@ -209,7 +209,7 @@ footer{position:relative;z-index:1;text-align:center;color:var(--lav);font-size:
    ===================================================================== */
 var KICK={
   channel:'oliverremez',
-  endpoint:'',
+  endpoint:'https://oliver-kick-api.streamlinks.workers.dev/api/kick',
   token:'',
   refresh:60
 };
@@ -281,6 +281,11 @@ function show(d){
 function parse(j){
   var c=j&&j.data!==undefined?j.data:j;if(Array.isArray(c))c=c[0];
   if(!c||typeof c!=='object')return null;
+  /* מבנה התשובה של oliver-kick-api */
+  if(typeof c.is_live==='boolean'){
+    return{live:c.is_live,title:String(c.title||''),
+      viewers:c.viewers!=null?c.viewers:null,cat:String(c.category||'')};
+  }
   var s=c.stream||c.livestream||null;
   var live=!!s&&s.is_live!==false;
   return{live:live,
