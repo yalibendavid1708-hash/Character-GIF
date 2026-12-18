@@ -451,8 +451,9 @@ function finish(){
   if(intro){intro.classList.add('out');setTimeout(function(){if(intro.parentNode)intro.parentNode.removeChild(intro)},600)}
   body.classList.add('ready','open');body.classList.remove('intro');if(window.__fx)window.__fx();
 }
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)finish();
-else{setTimeout(finish,2000);intro.addEventListener('click',finish)}
+/* גם עם "הפחתת תנועה" במחשב מוצג מסך פתיחה, רק סטטי וקצר */
+var still=matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('a11y-still');
+setTimeout(finish,still?1300:2000);intro.addEventListener('click',finish)
 
 function markExt(r){[].forEach.call(r.querySelectorAll('a[target=_blank]'),function(a){if(a.querySelector('.sr'))return;var x=document.createElement('span');x.className='sr';x.textContent=' (נפתח בלשונית חדשה)';a.appendChild(x)})}
 markExt(document);
